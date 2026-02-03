@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Qualificação de Projeto — Lily Zemuner</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#f6f3ef;
+      --card:#ffffff;
+      --muted:#6f6a63;
+      --accent:#b08a55;
+      --accent-2:#8f6d3f;
+      --radius:18px;
+      --max-width:760px;
+      --transition:200ms ease;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      background:linear-gradient(180deg, #f9f7f4, #f2eee9);
+      color:#2b2a28;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px 20px;
+    }
+
+    main{
+      width:100%;
+      max-width:var(--max-width);
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:32px 28px;
+      box-shadow:0 20px 40px rgba(0,0,0,0.08);
+    }
+
+    form{
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    h1{
+      font-family:"Playfair Display", serif;
+      font-size:22px;
+      margin:0 0 6px 0;
+      color:#2b2a28;
+    }
+
+    .step{
+      display:none;
+      flex-direction:column;
+      gap:14px;
+    }
+    .step.active{display:flex}
+
+    label{
+      font-size:14px;
+      color:var(--muted);
+      font-weight:600;
+    }
+
+    input[type="text"], select{
+      padding:14px 16px;
+      font-size:15px;
+      border-radius:14px;
+      border:1px solid #ddd6cc;
+      background:#faf9f7;
+      outline:none;
+      transition:border-color var(--transition), box-shadow var(--transition);
+    }
+
+    input:focus, select:focus{
+      border-color:var(--accent);
+      box-shadow:0 0 0 4px rgba(176,138,85,0.15);
+      background:#fff;
+    }
+
+    .radio-group{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .radio{
+      flex:1;
+      min-width:140px;
+      padding:14px;
+      border-radius:14px;
+      border:1px solid #ddd6cc;
+      background:#faf9f7;
+      cursor:pointer;
+      text-align:center;
+      font-weight:600;
+      color:#3a3835;
+      transition:all var(--transition);
+    }
+
+    .radio input{display:none}
+
+    .radio.checked{
+      border-color:var(--accent);
+      background:linear-gradient(180deg, rgba(176,138,85,0.15), rgba(176,138,85,0.05));
+    }
+
+    .error{
+      font-size:13px;
+      color:#b44430;
+      min-height:16px;
+    }
+
+    .actions{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-top:10px;
+      gap:12px;
+    }
+
+    button{
+      padding:12px 18px;
+      border-radius:14px;
+      font-size:15px;
+      font-weight:600;
+      border:none;
+      cursor:pointer;
+    }
+
+    .next{
+      background:linear-gradient(90deg, var(--accent), var(--accent-2));
+      color:#fff;
+    }
+
+    .back{
+      background:none;
+      color:var(--muted);
+    }
+
+    .thankyou{
+      display:none;
+      flex-direction:column;
+      gap:14px;
+      text-align:center;
+    }
+
+    .thankyou h2{
+      font-family:"Playfair Display", serif;
+      color:var(--accent-2);
+      margin:0;
+    }
+  </style>
+</head>
+<body>
+<main>
+  <form id="leadForm" novalidate>
+    <h1>Solicitação de Projeto</h1>
+
+    <!-- Step 1 -->
+    <div class="step active">
+      <label for="nome">Nome</label>
+      <input id="nome" type="text" placeholder="Seu nome completo" required>
+      <div class="error"></div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step">
+      <label>Tipo de projeto</label>
+      <div class="radio-group">
+        <label class="radio">
+          <input type="radio" name="tipo" value="Casa nova">
+          Casa nova
+        </label>
+        <label class="radio">
+          <input type="radio" name="tipo" value="Reforma">
+          Reforma
+        </label>
+      </div>
+      <div class="error"></div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step">
+      <label for="local">Local do projeto</label>
+      <input id="local" type="text" placeholder="Cidade e bairro" required>
+      <div class="error"></div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step">
+      <label for="prazo">Prazo estimado para início</label>
+      <select id="prazo" required>
+        <option value="">Selecione</option>
+        <option>Imediato (0 a 3 meses)</option>
+        <option>Entre 3 e 6 meses</option>
+        <option>Entre 6 e 12 meses</option>
+        <option>Mais de 12 meses</option>
+      </select>
+      <div class="error"></div>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="step">
+      <label for="investimento">Faixa de investimento estimado</label>
+      <select id="investimento" required>
+        <option value="">Selecione</option>
+        <option>Menos de R$ 500 mil</option>
+        <option>R$ 500 mil a R$ 1 milhão</option>
+        <option>R$ 1 milhão a R$ 3 milhões</option>
+        <option>R$ 3 milhões a R$ 5 milhões</option>
+        <option>R$ 5 milhões a R$ 10 milhões</option>
+        <option>Mais de R$ 10 milhões</option>
+      </select>
+      <div class="error"></div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="back">Voltar</button>
+      <button type="button" class="next">Continuar</button>
+    </div>
+  </form>
+
+  <div class="thankyou" id="thankyou">
+    <h2>Obrigada</h2>
+    <p>Seu pedido foi preparado e você será direcionado ao WhatsApp.</p>
+    <button class="next" onclick="location.reload()">Voltar ao início</button>
+  </div>
+</main>
+
+<script>
+(function(){
+  const steps = document.querySelectorAll('.step');
+  const nextBtn = document.querySelector('.next');
+  const backBtn = document.querySelector('.back');
+  const form = document.getElementById('leadForm');
+  const thankyou = document.getElementById('thankyou');
+  let current = 0;
+
+  function showStep(i){
+    steps.forEach((s,idx)=>s.classList.toggle('active', idx===i));
+    backBtn.style.visibility = i===0 ? 'hidden' : 'visible';
+    nextBtn.textContent = i === steps.length-1 ? 'Enviar' : 'Continuar';
+  }
+
+  document.querySelectorAll('.radio').forEach(r=>{
+    r.addEventListener('click',()=>{
+      document.querySelectorAll('.radio').forEach(x=>x.classList.remove('checked'));
+      r.classList.add('checked');
+      r.querySelector('input').checked = true;
+    });
+  });
+
+  function validate(){
+    const step = steps[current];
+    const input = step.querySelector('input, select');
+    const error = step.querySelector('.error');
+    error.textContent = '';
+    if(input && !input.checkValidity()){
+      error.textContent = 'Campo obrigatório.';
+      return false;
+    }
+    if(step.querySelector('.radio-group')){
+      const checked = step.querySelector('input[type="radio"]:checked');
+      if(!checked){
+        error.textContent = 'Selecione uma opção.';
+        return false;
+      }
+    }
+    return true;
+  }
+
+  nextBtn.addEventListener('click',()=>{
+    if(!validate()) return;
+    if(current < steps.length-1){
+      current++;
+      showStep(current);
+    }else{
+      const msg =
+`Olá, gostaria de solicitar um orçamento de projeto.
+
+Nome: ${nome.value}
+Tipo de projeto: ${document.querySelector('input[name="tipo"]:checked').value}
+Local do projeto: ${local.value}
+Prazo estimado para início: ${prazo.value}
+Faixa de investimento estimado: ${investimento.value}`;
+      window.open(
+        'https://api.whatsapp.com/send?phone=5511994873720&text=' + encodeURIComponent(msg),
+        '_blank'
+      );
+      form.style.display='none';
+      thankyou.style.display='flex';
+    }
+  });
+
+  backBtn.addEventListener('click',()=>{
+    if(current>0){current--;showStep(current);}
+  });
+
+  showStep(current);
+})();
+</script>
+</body>
+</html>
